@@ -1,0 +1,4 @@
+# Add your installed plugins, one per line.
+# Run: claude /plugin install <name> to install, then add here to track.
+superpowers@claude-plugins-official
+context7@claude-plugins-official

@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+# PCP pre-commit hook: scan staged files for secrets before committing.
+set -euo pipefail
+
+PATTERNS=(
+  '[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{20,}'  # JWT tokens
+  'sk-[A-Za-z0-9]{20,}'                                            # OpenAI/Anthropic keys
+  'POESESSID=[a-f0-9]{32}'                                         # PoE session IDs
+  'ghp_[A-Za-z0-9]{36}'                                            # GitHub PATs
+  'gho_[A-Za-z0-9]{36}'                                            # GitHub OAuth
+  'xoxb-[0-9]+-[0-9]+-[A-Za-z0-9]+'                               # Slack bot tokens
+  'xoxp-[0-9]+-[0-9]+-[A-Za-z0-9]+'                               # Slack user tokens
+  'op://[A-Za-z0-9/_-]+'                                           # 1Password URIs
+  'AKIA[0-9A-Z]{16}'                                               # AWS access keys
+  'password\s*[:=]\s*["\x27][^"\x27]{8,}'                          # Inline passwords
+)
+
+FOUND=0
+
+for pattern in "${PATTERNS[@]}"; do
+  matches=$(git diff --cached --diff-filter=ACMR -U0 | grep -oEi "$pattern" 2>/dev/null || true)
+  if [ -n "$matches" ]; then
+    if [ "$FOUND" -eq 0 ]; then
+      echo "PCP: Potential secrets detected in staged files:"
+      echo "─────────────────────────────────────────────────"
+    fi
+    echo "  Pattern: $pattern"
+    echo "  Matches: $matches"
+    echo ""
+    FOUND=1
+  fi
+done
+
+if [ "$FOUND" -eq 1 ]; then
+  echo "─────────────────────────────────────────────────"
+  echo "Commit blocked. Remove secrets or use: git commit --no-verify"
+  exit 1
+fi

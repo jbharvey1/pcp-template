@@ -1,0 +1,34 @@
+# PCP: Portable Claude Profile
+# Whitelist approach — ignore everything, un-ignore portables.
+# New Claude Code files are auto-ignored. Future-proof.
+*
+
+# === PORTABLE PROFILE ===
+
+# Core instructions
+!CLAUDE.md
+
+# Slash commands
+!commands/
+!commands/**
+
+# Custom skills
+!skills/
+!skills/**
+
+# Key bindings
+!keybindings.json
+
+# PCP bootstrap
+!profile/
+!profile/**
+!bootstrap.sh
+
+# Pre-commit hook
+!.githooks/
+!.githooks/**
+
+# Git housekeeping
+!.gitignore
+!LICENSE
+!README.md

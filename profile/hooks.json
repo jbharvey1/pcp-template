@@ -1,0 +1,28 @@
+{
+  "_comment": "PCP hook templates. bootstrap.sh reads _paths.<platform>, substitutes {{TOKEN}} placeholders, then writes the 'hooks' section into settings.json. Delete or modify to match your setup.",
+  "_paths": {
+    "windows": {
+      "EXAMPLE_SCRIPT": "C:/path/to/your/script.sh"
+    },
+    "macos": {
+      "EXAMPLE_SCRIPT": "~/path/to/your/script.sh"
+    },
+    "linux": {
+      "EXAMPLE_SCRIPT": "~/path/to/your/script.sh"
+    }
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "{{EXAMPLE_SCRIPT}}",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}

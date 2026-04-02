@@ -1,0 +1,54 @@
+# PCP Portable Permissions — Example
+# These rules are applied on every machine via bootstrap.sh.
+# Add your own. Machine-specific tools accumulate locally at runtime.
+
+# Core Claude Code Tools
+Grep
+WebSearch
+
+# Git & GitHub
+Bash(git:*)
+Bash(gh:*)
+
+# Shell — File Operations
+Bash(ls:*)
+Bash(cat:*)
+Bash(head:*)
+Bash(tail:*)
+Bash(cp:*)
+Bash(mkdir:*)
+Bash(stat:*)
+Bash(file:*)
+
+# Shell — Search & Transform
+Bash(grep:*)
+Bash(find:*)
+Bash(sed:*)
+Bash(awk:*)
+Bash(diff:*)
+Bash(wc:*)
+Bash(xargs:*)
+
+# Shell — General
+Bash(echo:*)
+Bash(which:*)
+Bash(pwd:*)
+Bash(cd:*)
+Bash(for:*)
+Bash(sleep:*)
+Bash(timeout:*)
+
+# Shell — Network & Process
+Bash(curl:*)
+Bash(ps:*)
+Bash(netstat:*)
+
+# Uncomment what you use:
+# Bash(python:*)
+# Bash(python3:*)
+# Bash(pip install:*)
+# Bash(node:*)
+# Bash(npm:*)
+# Bash(docker:*)
+# Bash(cargo:*)
+# Bash(ssh:*)
